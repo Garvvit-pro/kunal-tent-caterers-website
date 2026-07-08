@@ -493,17 +493,17 @@
   .gallery-section{background:var(--ivory);}
   .gallery-grid{
     display:grid;
-    grid-template-columns:repeat(4, 1fr);
-    grid-auto-rows:150px;
-    gap:14px;
+    grid-template-columns:repeat(12, 1fr);
+    gap:16px;
   }
   .gallery-item{
     position:relative;
     overflow:hidden;
     border-radius:2px;
+    grid-column:span 3;
+    aspect-ratio:4/3;
   }
-  .gallery-item.tall{grid-row:span 2;}
-  .gallery-item.wide{grid-column:span 2;}
+  .gallery-item.row2{grid-column:span 4;}
   .gallery-item img{
     width:100%;height:100%;
     object-fit:cover;
@@ -529,6 +529,139 @@
   .gallery-item:hover::after{opacity:1;transform:translateY(0);}
 
   /* ---------- CONTACT ---------- */
+  /* ---------- EVENT ESTIMATOR ---------- */
+  .estimator-section{background:var(--ivory);}
+  .estimator-card{
+    background:var(--navy);
+    border-radius:6px;
+    padding:44px;
+    position:relative;
+    overflow:hidden;
+  }
+  .estimator-card::before{
+    content:"";
+    position:absolute;
+    top:-60px;right:-60px;
+    width:220px;height:220px;
+    border:1px solid rgba(201,161,59,0.25);
+    border-radius:50%;
+  }
+  .estimator-card::after{
+    content:"";
+    position:absolute;
+    bottom:-90px;left:-40px;
+    width:180px;height:180px;
+    border:1px solid rgba(201,161,59,0.18);
+    border-radius:50%;
+  }
+  .estimator-controls{
+    position:relative;
+    z-index:1;
+    display:grid;
+    grid-template-columns:1.3fr 1fr;
+    gap:40px;
+    margin-bottom:34px;
+  }
+  .estimator-field label{
+    font-family:'Montserrat',sans-serif;
+    font-size:0.7rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--gold-light);
+    margin-bottom:14px;
+    display:block;
+  }
+  .estimator-slider-row{
+    display:flex;
+    align-items:center;
+    gap:16px;
+  }
+  .estimator-slider-row input[type="range"]{
+    flex:1;
+    -webkit-appearance:none;
+    appearance:none;
+    height:4px;
+    border-radius:2px;
+    background:rgba(246,241,230,0.25);
+    outline:none;
+  }
+  .estimator-slider-row input[type="range"]::-webkit-slider-thumb{
+    -webkit-appearance:none;
+    width:22px;height:22px;
+    border-radius:50%;
+    background:linear-gradient(135deg,var(--gold-light),var(--gold));
+    cursor:pointer;
+    border:2px solid var(--navy);
+    box-shadow:0 0 0 2px var(--gold-light);
+  }
+  .estimator-slider-row input[type="range"]::-moz-range-thumb{
+    width:22px;height:22px;
+    border-radius:50%;
+    background:linear-gradient(135deg,var(--gold-light),var(--gold));
+    cursor:pointer;
+    border:2px solid var(--navy);
+  }
+  .estimator-guest-value{
+    font-family:'Cormorant Garamond',serif;
+    font-size:1.6rem;
+    color:var(--ivory);
+    min-width:64px;
+    text-align:right;
+  }
+  .estimator-pills{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  .estimator-pill{
+    font-family:'Montserrat',sans-serif;
+    font-size:0.78rem;
+    font-weight:600;
+    color:var(--ivory);
+    background:rgba(246,241,230,0.06);
+    border:1px solid rgba(246,241,230,0.25);
+    padding:10px 16px;
+    border-radius:30px;
+    cursor:pointer;
+    transition:background .25s ease, border-color .25s ease, transform .2s ease;
+  }
+  .estimator-pill:hover{transform:translateY(-2px);}
+  .estimator-pill.active{
+    background:linear-gradient(120deg,var(--gold-light),var(--gold));
+    color:var(--navy-deep);
+    border-color:var(--gold);
+  }
+  .estimator-result{
+    position:relative;
+    z-index:1;
+    display:flex;
+    align-items:center;
+    gap:22px;
+    background:rgba(246,241,230,0.06);
+    border:1px solid rgba(201,161,59,0.3);
+    border-radius:4px;
+    padding:26px 30px;
+    flex-wrap:wrap;
+  }
+  .estimator-result-icon{
+    font-size:2.4rem;
+    line-height:1;
+    flex-shrink:0;
+  }
+  .estimator-result-text{flex:1;min-width:220px;}
+  .estimator-tier{
+    font-family:'Cormorant Garamond',serif;
+    font-size:1.5rem;
+    color:var(--gold-light);
+    margin-bottom:6px;
+  }
+  .estimator-desc{
+    font-size:0.88rem;
+    color:rgba(246,241,230,0.75);
+    line-height:1.6;
+  }
+  .estimator-cta{padding:14px 26px;font-size:0.75rem;flex-shrink:0;}
+
   .contact-section{
     background:var(--navy);
     position:relative;
@@ -657,6 +790,8 @@
     .hero-visual{order:-1;max-width:260px;margin:0 auto;}
     .about-grid, .contact-grid{grid-template-columns:1fr;}
     .about-badge{left:16px;}
+    .estimator-controls{grid-template-columns:1fr;gap:26px;}
+    .estimator-card{padding:30px 24px;}
     .services-grid{grid-template-columns:repeat(2,1fr);}
     .why-grid{grid-template-columns:repeat(2,1fr);}
     .process-strip{grid-template-columns:repeat(2,1fr);}
@@ -664,8 +799,8 @@
     .footer-grid{grid-template-columns:1fr 1fr;}
     .form-row{grid-template-columns:1fr;}
     .stat-row{flex-wrap:wrap;gap:20px;}
-    .gallery-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:130px;}
-    .gallery-item.wide{grid-column:span 2;}
+    .gallery-grid{grid-template-columns:repeat(2,1fr);}
+    .gallery-item{grid-column:span 1 !important;aspect-ratio:4/3;}
   }
   @media (max-width:520px){
     .services-grid{grid-template-columns:1fr;}
@@ -673,7 +808,8 @@
     .process-strip{grid-template-columns:1fr;}
     .footer-grid{grid-template-columns:1fr;}
     .contact-form{padding:28px 22px;}
-    .gallery-grid{grid-template-columns:1fr 1fr;grid-auto-rows:110px;}
+    .gallery-grid{grid-template-columns:1fr;}
+    .gallery-item{grid-column:span 1 !important;}
   }
 
   @media (prefers-reduced-motion: reduce){
@@ -716,7 +852,7 @@
     <div>
       <div class="eyebrow hero-eyebrow">Weddings &middot; Parties &middot; Corporate Events</div>
       <h1>Every occasion, <em>beautifully</em><br>held under one roof.</h1>
-      <p>From an intimate mehndi to a 3,000-guest wedding, from birthday parties to corporate functions, Kunal Tent &amp; Caterers builds the tent, sets the table, and takes care of everything in between — so you can simply be a guest at your own event.</p>
+      <p>Weddings, parties, corporate events — big or small — Kunal Tent &amp; Caterers handles the tent, the table, and everything in between, so you can simply enjoy your own celebration.</p>
       <div class="hero-ctas">
         <a href="#contact" class="btn-primary">Plan Your Event</a>
         <a href="#services" class="btn-ghost">Explore Services</a>
@@ -895,13 +1031,52 @@
       <p>A few moments from weddings and celebrations we've had the honour of setting up.</p>
     </div>
     <div class="gallery-grid reveal">
-      <div class="gallery-item tall" data-caption="Floral Welcome Gate"><img src="images/entrance-gate-floral.png" alt="Illuminated floral wedding entrance gate at night"></div>
-      <div class="gallery-item wide" data-caption="Garden Lounge Tent"><img src="images/pyramid-tent-lounge.png" alt="White pyramid lounge tent with seating"></div>
+      <div class="gallery-item" data-caption="Floral Welcome Gate"><img src="images/entrance-gate-floral.png" alt="Illuminated floral wedding entrance gate at night"></div>
+      <div class="gallery-item" data-caption="Garden Lounge Tent"><img src="images/pyramid-tent-lounge.png" alt="White pyramid lounge tent with seating"></div>
       <div class="gallery-item" data-caption="Floral Arch Walkway"><img src="images/floral-arch-walkway.png" alt="Floral arches lining an event walkway"></div>
       <div class="gallery-item" data-caption="Rose Petal Aisle"><img src="images/aisle-petals-ceremony.png" alt="Ceremony aisle lined with rose petals and flowers"></div>
-      <div class="gallery-item wide" data-caption="Under-the-Tree Mandap"><img src="images/night-mandap-tree.png" alt="Wedding stage with hanging floral chandeliers under trees"></div>
-      <div class="gallery-item tall" data-caption="Pink Wedding Entrance"><img src="images/pink-entrance-day.jpeg" alt="Daytime pink and gold wedding entrance decor"></div>
-      <div class="gallery-item wide" data-caption="Evening Banquet Stage"><img src="images/banquet-stage-pink.png" alt="Banquet stage with pink drapes and seating"></div>
+      <div class="gallery-item row2" data-caption="Under-the-Tree Mandap"><img src="images/night-mandap-tree.png" alt="Wedding stage with hanging floral chandeliers under trees"></div>
+      <div class="gallery-item row2" data-caption="Pink Wedding Entrance"><img src="images/pink-entrance-day.jpeg" alt="Daytime pink and gold wedding entrance decor"></div>
+      <div class="gallery-item row2" data-caption="Evening Banquet Stage"><img src="images/banquet-stage-pink.png" alt="Banquet stage with pink drapes and seating"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EVENT ESTIMATOR (fun & interactive) ================= -->
+<section class="section estimator-section">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Quick &amp; Fun</div>
+      <h2>What's your celebration looking like?</h2>
+      <p>Slide the guest count, pick your event type, and we'll instantly show you which of our celebration tiers usually fits — no form, no waiting.</p>
+    </div>
+    <div class="estimator-card reveal">
+      <div class="estimator-controls">
+        <div class="estimator-field">
+          <label for="estGuests">Guest Count</label>
+          <div class="estimator-slider-row">
+            <input type="range" id="estGuests" min="50" max="3000" step="50" value="300">
+            <span class="estimator-guest-value" id="estGuestValue">300</span>
+          </div>
+        </div>
+        <div class="estimator-field">
+          <label>Event Type</label>
+          <div class="estimator-pills" id="estPills">
+            <button type="button" class="estimator-pill active" data-type="Wedding">💍 Wedding</button>
+            <button type="button" class="estimator-pill" data-type="Party">🎉 Party</button>
+            <button type="button" class="estimator-pill" data-type="Corporate Event">💼 Corporate</button>
+            <button type="button" class="estimator-pill" data-type="Religious Ceremony">🪔 Ceremony</button>
+          </div>
+        </div>
+      </div>
+      <div class="estimator-result" id="estimatorResult">
+        <div class="estimator-result-icon" id="estResultIcon">🌿</div>
+        <div class="estimator-result-text">
+          <div class="estimator-tier" id="estTierName">Intimate Celebration</div>
+          <div class="estimator-desc" id="estTierDesc">A cozy garden tent, warm lighting, and a close circle of family and friends.</div>
+        </div>
+        <a href="#contact" class="btn-primary estimator-cta" id="estCta">Get My Exact Quote</a>
+      </div>
     </div>
   </div>
 </section>
@@ -1101,6 +1276,69 @@
       links.style.gap = '20px';
     }
   });
+
+  // Event Estimator — fun, live-updating guest/tier calculator
+  const estGuests = document.getElementById('estGuests');
+  const estGuestValue = document.getElementById('estGuestValue');
+  const estPills = document.querySelectorAll('.estimator-pill');
+  const estTierName = document.getElementById('estTierName');
+  const estTierDesc = document.getElementById('estTierDesc');
+  const estResultIcon = document.getElementById('estResultIcon');
+  const estCta = document.getElementById('estCta');
+  let currentEventType = 'Wedding';
+
+  function updateEstimator(){
+    const guests = parseInt(estGuests.value, 10);
+    estGuestValue.textContent = guests;
+
+    let tier, desc, icon;
+    if (guests <= 150){
+      tier = 'Intimate Celebration';
+      desc = 'A cozy garden tent, warm lighting, and a close circle of family and friends.';
+      icon = '🌿';
+    } else if (guests <= 600){
+      tier = 'Signature Celebration';
+      desc = 'Full lounge tenting, a live catering counter, and thoughtfully designed décor.';
+      icon = '✨';
+    } else if (guests <= 1500){
+      tier = 'Grand Celebration';
+      desc = 'A large marquee, multi-station catering, and elaborate floral and lighting design.';
+      icon = '🎊';
+    } else {
+      tier = 'Royal Celebration';
+      desc = 'Our full scale — grand marquees, multiple catering counters, and complete on-ground coordination.';
+      icon = '👑';
+    }
+    estTierName.textContent = tier;
+    estTierDesc.textContent = `${desc} Perfect for a ${currentEventType.toLowerCase()}.`;
+    estResultIcon.textContent = icon;
+  }
+
+  estGuests.addEventListener('input', updateEstimator);
+
+  estPills.forEach(pill=>{
+    pill.addEventListener('click', ()=>{
+      estPills.forEach(p=>p.classList.remove('active'));
+      pill.classList.add('active');
+      currentEventType = pill.dataset.type;
+      updateEstimator();
+    });
+  });
+
+  estCta.addEventListener('click', ()=>{
+    const guestsField = document.getElementById('fguests');
+    const eventField = document.getElementById('fevent');
+    const eventTypeMap = {
+      'Wedding': 'Wedding',
+      'Party': 'Birthday / Anniversary',
+      'Corporate Event': 'Corporate Event',
+      'Religious Ceremony': 'Religious Ceremony'
+    };
+    if (guestsField) guestsField.value = estGuests.value;
+    if (eventField) eventField.value = eventTypeMap[currentEventType] || 'Other';
+  });
+
+  updateEstimator();
 </script>
 
 </body>
